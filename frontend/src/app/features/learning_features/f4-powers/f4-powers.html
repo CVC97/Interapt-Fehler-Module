@@ -1,0 +1,29 @@
+<div class="container">
+    <div class="card">
+        <h1>Potenzen, Beispiel und Fallen</h1>
+        <p class="page-subheadline">Die Potenzregel und ihre Grenzen</p>
+
+        <div class="content">
+            <div class="text-block" [innerHTML]="html['powersText1']"></div>
+            <div class="text-block" [innerHTML]="html['powersText2']"></div>
+            <app-question [questionId]="q.question1.questionId" [def]="q.question1" />
+            <div class="text-block" [innerHTML]="html['powersText3']"></div>
+            <app-error-sim presetId="sim-budget" />
+            <div class="text-block" [innerHTML]="html['powersText4']"></div>
+            <h2>Vier Fallen</h2>
+            <div class="text-block" [innerHTML]="html['powersText5']"></div>
+            <app-question [questionId]="q.question2.questionId" [def]="q.question2" />
+            <app-question [questionId]="q.question3.questionId" [def]="q.question3" />
+            <app-question [questionId]="q.question4.questionId" [def]="q.question4" />
+            <app-question [questionId]="q.question5.questionId" [def]="q.question5" />
+            <h2>Auf einen Blick</h2>
+            <div class="overview" [innerHTML]="html['powersText6']"></div>
+            <div class="text-block" [innerHTML]="html['powersText7']"></div>
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-back" (click)="go(back)">← {{ back.label }}</button>
+            <button class="btn" (click)="go(forward)">{{ forward.label }} →</button>
+        </div>
+    </div>
+</div>

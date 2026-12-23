@@ -1,0 +1,45 @@
+/* shared by the learning pages (precession's pages each had a copy of this) */
+.card {
+    animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.full-width-image-container {
+    margin: 2rem auto;
+    max-width: 720px;
+}
+
+.full-width-image-container.figure-small {
+    max-width: 520px;
+}
+
+.full-width-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: min(8px, var(--radius-max));
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+.text-block {
+    margin-bottom: 1.25rem;
+}
+
+.content h2 {
+    margin-top: 3rem;
+}
+
+/* „Auf einen Blick“ (page 4): what students come back for */
+.overview {
+    margin: 1rem 0 2rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface-info);
+    border: 1px solid var(--border-soft);
+    border-radius: min(10px, var(--radius-max));
+    line-height: 2.1;
+    text-align: left;
+}

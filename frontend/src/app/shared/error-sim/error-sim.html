@@ -1,0 +1,66 @@
+<div class="esim">
+    <div class="sim-canvas-container esim-canvases">
+        @for (view of config.views; track view) {
+            <canvas #canvas class="sim-canvas esim-canvas" role="img"
+                [attr.aria-label]="viewLabel(view)"
+                [attr.width]="size(view)[0]" [attr.height]="size(view)[1]"
+                [style.flex]="size(view)[0] + ' 1 0'" [style.max-width.px]="size(view)[0] * 1.35"></canvas>
+        }
+    </div>
+
+    <div class="sim-controls-panel sim-panel">
+        @if (config.functions) {
+            <div class="esim-functions">
+                <span id="esim-functions-label"><i>f</i>(<i>x</i>) =</span>
+                <div class="mark-segments" role="group" aria-labelledby="esim-functions-label">
+                    @for (fn of functions; track fn.id) {
+                        <button type="button" class="mark-segment" [class.mark-segment--active]="values().fn === fn.id"
+                            [attr.aria-pressed]="values().fn === fn.id" [disabled]="failed()" (click)="setFunction(fn.id)">{{ fn.label }}</button>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="sim-controls">
+            @for (s of config.sliders; track s.key) {
+                <div class="sim-controls-group" [style.--control-fill]="color[s.quantity]">
+                    <div class="sim-slider-label">
+                        <span class="esim-chip" [style.background]="color[s.quantity]" aria-hidden="true"></span>
+                        <strong [innerHTML]="s.label + ':'"></strong>
+                        <output>{{ sliderText(s) }}</output>
+                    </div>
+                    <input class="sim-slider" type="range" [min]="s.min" [max]="s.max" [step]="s.step"
+                        [value]="values()[s.key]" [disabled]="failed()" [attr.aria-label]="s.aria" [attr.aria-valuetext]="sliderText(s)"
+                        (input)="onSlider(s.key, $event)">
+                </div>
+            }
+        </div>
+
+        @if (readouts().length) {
+            <dl class="esim-readouts">
+                @for (r of readouts(); track r.label) {
+                    <div>
+                        <dt>
+                            @if (r.result) {
+                                <span class="esim-chip" [style.background]="color.result" aria-hidden="true"></span>
+                            }
+                            <span [innerHTML]="r.label"></span>
+                        </dt>
+                        <dd>{{ r.value }}</dd>
+                    </div>
+                }
+            </dl>
+        }
+
+        <div class="sim-run-controls">
+            @if (config.dice) {
+                <button type="button" class="eval-btn" [disabled]="failed()" (click)="throwDice()">Neu würfeln</button>
+            }
+            <button type="button" class="eval-btn" [disabled]="failed()" (click)="reset()">Zurücksetzen</button>
+        </div>
+
+        @if (failed()) {
+            <p class="esim-failed">Die Simulation kann in diesem Browser nicht angezeigt werden.</p>
+        }
+    </div>
+</div>

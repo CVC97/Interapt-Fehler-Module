@@ -1,0 +1,24 @@
+<div class="container">
+    <div class="card">
+        <h1>Mehrere Messgrößen</h1>
+        <p class="page-subheadline">Warum quadratisch?</p>
+
+        <div class="content">
+            <div class="text-block" [innerHTML]="html['severalText1']"></div>
+            <app-question [questionId]="q.question1.questionId" [def]="q.question1" />
+            <div class="text-block" [innerHTML]="html['severalText2']"></div>
+            <app-error-sim presetId="sim-scatter" />
+            <div class="text-block" [innerHTML]="html['severalText3']"></div>
+            <div class="text-block" [innerHTML]="html['severalText4']"></div>
+            <app-question [questionId]="q.question2.questionId" [def]="q.question2" />
+            <div class="learning-lamp">
+                <div class="learning-lamp-text" [innerHTML]="html['severalText5']"></div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-back" (click)="go(back)">← {{ back.label }}</button>
+            <button class="btn" (click)="go(forward)">{{ forward.label }} →</button>
+        </div>
+    </div>
+</div>

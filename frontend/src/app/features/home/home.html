@@ -1,0 +1,25 @@
+<div class="container">
+    <div class="card">
+        <h1>Fehlerfortpflanzung</h1>
+        <p class="home-intro">
+            Sie haben gemessen, kennen die Fehler Ihrer Messgrößen und rechnen daraus ein Ergebnis aus. Wie groß ist dessen
+            Fehler, und welche Messgröße bestimmt ihn? Diese kurze Lerneinheit zeigt es für alle Versuche des Praktikums.
+            Sie ist optional und verwendet die Bezeichnungen des Skripts (Kapitel I).
+        </p>
+        <p class="home-intro">
+            Beginnen Sie vorn, oder öffnen Sie gleich die Seite, die Sie brauchen.
+        </p>
+
+        <nav class="home-paths" aria-label="Die vier Seiten">
+            @for (seg of segments; track seg.id) {
+                <a class="path-card" [routerLink]="seg.route">
+                    <span class="path-marker" aria-hidden="true">{{ seg.number }}</span>
+                    <span>
+                        <span class="path-card-title">{{ seg.label }}</span>
+                        <span class="path-card-focus">{{ seg.summary }}</span>
+                    </span>
+                </a>
+            }
+        </nav>
+    </div>
+</div>

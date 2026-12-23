@@ -1,0 +1,159 @@
+/* The canvases sit on the module's light plate in every design and theme (as figures do); the panel follows the theme.
+   Panel layout as the diffusion module's simulation (classes from styles_simulation.css). */
+
+.esim-canvases {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    margin-bottom: 0;
+}
+
+.esim-canvas {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    border-radius: min(4px, var(--radius-max));
+}
+
+.sim-panel {
+    margin-top: 0.75rem;
+    padding: 1.25rem 2rem;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.sim-panel .sim-controls {
+    gap: 2rem;
+    margin-bottom: 0;
+}
+
+.sim-panel .sim-controls-group {
+    flex-basis: 200px;
+}
+
+.sim-slider-label {
+    white-space: nowrap;
+}
+
+.sim-slider-label strong {
+    margin-right: 0.35rem;
+}
+
+.sim-slider-label output {
+    font-variant-numeric: tabular-nums;
+}
+
+/* the quantity's colour, as in the picture; the edge keeps it visible on a dark card */
+.esim-chip {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.35rem;
+    border: 1px solid var(--text-muted);
+    border-radius: min(3px, var(--radius-max));
+    vertical-align: -0.05em;
+}
+
+.sim-slider::-webkit-slider-thumb {
+    box-shadow: 0 0 0 1.5px var(--card-bg), 0 0 0 2.5px var(--text-muted);
+}
+
+.sim-slider::-moz-range-thumb {
+    box-shadow: 0 0 0 1.5px var(--card-bg), 0 0 0 2.5px var(--text-muted);
+}
+
+/* the choice of f(x): the segmented bar of the marks (styles.css) */
+.esim-functions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.esim-functions .mark-segment {
+    min-width: 3.5rem;
+}
+
+.esim-readouts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    margin: 0 0 1rem;
+    text-align: center;
+}
+
+.esim-readouts dt {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.esim-readouts dd {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.sim-panel .sim-run-controls {
+    gap: 1rem;
+    margin-bottom: 0;
+}
+
+.sim-panel .sim-run-controls .eval-btn {
+    flex: 1 1 110px;
+    max-width: 220px;
+}
+
+.esim-failed {
+    margin: 0.75rem 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+    .esim-canvases {
+        padding: 0.5rem;
+        gap: 0.5rem;
+    }
+
+    /* one view per row; each keeps its cap (max-width from its logical size) */
+    .esim-canvas {
+        flex-basis: 100% !important;
+    }
+
+    .sim-panel {
+        padding: 1rem;
+    }
+
+    .sim-panel .sim-controls {
+        gap: 0.5rem;
+    }
+
+    .sim-panel .sim-controls-group {
+        flex-basis: auto;
+    }
+
+    /* label left, number right, one per line */
+    .esim-readouts {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .esim-readouts > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        text-align: left;
+    }
+}
+
+/* subscripts must not make a label's line taller than its neighbour's */
+.sim-panel ::ng-deep sub {
+    line-height: 0;
+}

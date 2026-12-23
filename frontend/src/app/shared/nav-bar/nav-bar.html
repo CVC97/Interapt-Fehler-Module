@@ -1,0 +1,34 @@
+@if (drawer.isOpen()) {
+    <div class="nav-backdrop" (click)="drawer.close()"></div>
+}
+<nav class="nav-bar" id="app-nav" [class.nav-bar--open]="drawer.isOpen()">
+    <div class="nav-bar-container">
+
+        <!-- Startseite -->
+        <button class="nav-row nav-row--endpoint nav-row--first nav-row--open"
+            [class.nav-row--active]="activeSegment() === 'home'"
+            [attr.aria-current]="activeSegment() === 'home' ? 'page' : null"
+            (click)="goHome()">
+            <span class="nav-marker" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="M8 1.5 1 7.6h2V14h3.6v-4h2.8v4H13V7.6h2z"/></svg>
+            </span>
+            Startseite
+        </button>
+
+        <!-- The four pages, all open from the start -->
+        @for (seg of segments; track seg.id) {
+            <button class="nav-row nav-row--open"
+                [class.nav-row--last]="$last"
+                [class.nav-row--active]="activeSegment() === seg.id"
+                [attr.aria-current]="activeSegment() === seg.id ? 'page' : null"
+                (click)="open(seg)">
+                <span class="nav-marker" aria-hidden="true">{{ seg.number }}</span>
+                {{ seg.label }}
+            </button>
+        }
+
+    </div>
+
+    <!-- Glossar (and Markierungen): pinned to the bottom of the column -->
+    <app-side-dock placement="nav"></app-side-dock>
+</nav>

@@ -1,0 +1,100 @@
+.home-intro {
+    font-size: 1.05rem;
+}
+
+/* ── The four pages: one card each, the whole card is the link ───────────── */
+.home-paths {
+    --path-accent: var(--uni-blau-3);
+    display: grid;
+    gap: 1rem;
+    max-width: 720px;
+    margin: 2.5rem auto 2rem;
+}
+
+.path-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 6px solid var(--path-accent);
+    border-radius: min(10px, var(--radius-max));
+    box-shadow: 0 2px 12px var(--shadow-color);
+    color: var(--text-primary);
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    text-decoration: none;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.path-card:hover,
+.path-card:focus-visible {
+    background: var(--surface-option-hover);
+    border-color: var(--path-accent);
+}
+
+.path-card:focus-visible {
+    outline: 3px solid var(--uni-blau-3);
+    outline-offset: 3px;
+}
+
+.path-card-title,
+.path-card-focus {
+    display: block;
+}
+
+.path-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.path-card-focus {
+    color: var(--text-secondary);
+}
+
+/* the same marker as in the nav bar */
+.path-marker {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 2px solid var(--path-accent);
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ── Design M (styles_design_m.css): the accent is the design's navy, not CVC's light blue ── */
+:host-context([data-design="m"]) .home-paths {
+    --path-accent: var(--m-blau);
+}
+
+/* ── Design Classic (styles_design_classic.css): the accent a plain grey rule ── */
+:host-context([data-design="classic"]) .home-paths {
+    --path-accent: var(--classic-grey);
+}
+
+/* ── Design Vibe (styles_design_vibe.css): glass cards with big corners that lift and glow on hover ── */
+:host-context([data-design="vibe"]) .path-card {
+    background: var(--v-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-color: var(--v-edge);
+    border-left-color: var(--path-accent);
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px -12px var(--shadow-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+:host-context([data-design="vibe"]) .path-card:hover,
+:host-context([data-design="vibe"]) .path-card:focus-visible {
+    background: rgba(30, 27, 75, 0.85);
+    border-color: var(--path-accent);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px -15px var(--v-glow);
+}

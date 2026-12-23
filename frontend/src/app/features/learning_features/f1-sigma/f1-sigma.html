@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="card">
+        <h1>Welches σ setze ich ein?</h1>
+        <p class="page-subheadline">Der Fehler des eingesetzten Werts</p>
+
+        <div class="content">
+            <div class="text-block" [innerHTML]="html['sigmaText1']"></div>
+            <div class="text-block" [innerHTML]="html['sigmaText2']"></div>
+            <div class="full-width-image-container">
+                <img src="assets/images/f1_sigma/mittelwert.svg" alt="Zehn Messwerte als Punkte auf einer Zeitachse, dazu der Mittelwert als Strich; ein breiter Bereich plus/minus s umfasst die meisten Punkte, ein etwa dreimal schmalerer Bereich plus/minus s durch Wurzel n liegt um den Mittelwert" class="full-width-image">
+                <p class="image-description" [innerHTML]="html['sigmaText3']"></p>
+            </div>
+            <app-question [questionId]="q.question1.questionId" [def]="q.question1" />
+            <div class="text-block" [innerHTML]="html['sigmaText4']"></div>
+            <div class="learning-lamp">
+                <div class="learning-lamp-text" [innerHTML]="html['sigmaText5']"></div>
+            </div>
+            <app-question [questionId]="q.question2.questionId" [def]="q.question2" />
+            <app-question [questionId]="q.question3.questionId" [def]="q.question3" />
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-back" (click)="go(back)">← {{ back.label }}</button>
+            <button class="btn" (click)="go(forward)">{{ forward.label }} →</button>
+        </div>
+    </div>
+</div>

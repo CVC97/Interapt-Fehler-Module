@@ -1,0 +1,24 @@
+<div class="container">
+    <div class="card">
+        <h1>Eine Messgröße</h1>
+        <p class="page-subheadline">Auf die Steigung kommt es an</p>
+
+        <div class="content">
+            <div class="text-block" [innerHTML]="html['slopeText1']"></div>
+            <app-question [questionId]="q.question1.questionId" [def]="q.question1" />
+            <div class="text-block" [innerHTML]="html['slopeText2']"></div>
+            <app-error-sim presetId="sim-slope" />
+            <div class="text-block" [innerHTML]="html['slopeText3']"></div>
+            <div class="learning-lamp">
+                <div class="learning-lamp-text" [innerHTML]="html['slopeText4']"></div>
+            </div>
+            <div class="text-block" [innerHTML]="html['slopeText5']"></div>
+            <app-question [questionId]="q.question2.questionId" [def]="q.question2" />
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-back" (click)="go(back)">← {{ back.label }}</button>
+            <button class="btn" (click)="go(forward)">{{ forward.label }} →</button>
+        </div>
+    </div>
+</div>

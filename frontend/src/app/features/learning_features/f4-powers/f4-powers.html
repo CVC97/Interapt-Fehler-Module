@@ -1,22 +1,43 @@
 <div class="container">
     <div class="card">
         <h1>Potenzen, Beispiel und Fallen</h1>
-        <p class="page-subheadline">Die Potenzregel und ihre Grenzen</p>
+        <p class="page-subheadline">Die Potenzregel</p>
 
         <div class="content">
             <div class="text-block" [innerHTML]="html['powersText1']"></div>
+            <p class="page-subheadline" role="heading" aria-level="2">Beispiel: Fallbeschleunigung aus einem Pendel</p>
             <div class="text-block" [innerHTML]="html['powersText2']"></div>
             <app-question [questionId]="q.question1.questionId" [def]="q.question1" />
             <div class="text-block" [innerHTML]="html['powersText3']"></div>
             <app-error-sim presetId="sim-budget" />
             <div class="text-block" [innerHTML]="html['powersText4']"></div>
-            <h2>Vier Fallen</h2>
+            <p class="page-subheadline" role="heading" aria-level="2">Vier Fallen</p>
             <div class="text-block" [innerHTML]="html['powersText5']"></div>
-            <app-question [questionId]="q.question2.questionId" [def]="q.question2" />
-            <app-question [questionId]="q.question3.questionId" [def]="q.question3" />
-            <app-question [questionId]="q.question4.questionId" [def]="q.question4" />
-            <app-question [questionId]="q.question5.questionId" [def]="q.question5" />
-            <h2>Auf einen Blick</h2>
+
+            <details class="spoiler trap">
+                <summary class="spoiler-summary">Falle 1: das Quadrat</summary>
+                <div class="spoiler-content">
+                    <app-question [questionId]="q.question2.questionId" [def]="q.question2" />
+                </div>
+            </details>
+            <details class="spoiler trap">
+                <summary class="spoiler-summary">Falle 2: eine Größe steht zweimal da</summary>
+                <div class="spoiler-content">
+                    <app-question [questionId]="q.question3.questionId" [def]="q.question3" />
+                </div>
+            </details>
+            <details class="spoiler trap">
+                <summary class="spoiler-summary">Falle 3: ein gemeinsamer Fehler</summary>
+                <div class="spoiler-content">
+                    <app-question [questionId]="q.question4.questionId" [def]="q.question4" />
+                </div>
+            </details>
+            <details class="spoiler trap">
+                <summary class="spoiler-summary">Falle 4: das Runden</summary>
+                <div class="spoiler-content">
+                    <app-question [questionId]="q.question5.questionId" [def]="q.question5" />
+                </div>
+            </details>
             <div class="glossary-write" [innerHTML]="html['powersText6']"></div>
             <div class="text-block" [innerHTML]="html['powersText7']"></div>
         </div>

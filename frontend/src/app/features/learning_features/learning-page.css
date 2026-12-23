@@ -29,8 +29,44 @@
     margin-bottom: 1.25rem;
 }
 
-.content h2 {
-    margin-top: 3rem;
+/* a part's headline within a page (page 4): the subheadline that names a sub-page in the modules */
+.content .page-subheadline {
+    margin: 2.75rem 0 0.75rem;
+}
+
+/* the four traps (page 4): a question in a fold-out box, whose frame replaces the question's own */
+.trap {
+    margin-block: 0.75rem;
+}
+
+.trap ::ng-deep .evaluation-container {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* a tick beside the arrow once the question inside is solved (it is then .disabled); the word is for screen readers */
+.content ::ng-deep .trap:has(.evaluation-container.disabled) > .spoiler-summary::before {
+    content: '✓';
+    content: '✓' / 'gelöst:';
+    order: 1;
+    margin: 0 0.35rem 0 auto;
+    padding-left: 1rem;
+    color: var(--result-correct-text);
+    font-size: 1.1rem;
+}
+
+/* Classic: the box is a plain list item, the tick stands before the title */
+:host-context([data-design="classic"]) .content ::ng-deep .trap > .spoiler-summary::before {
+    padding-left: 0;
+}
+
+.content ::ng-deep .trap .spoiler-summary::after {
+    order: 2;
 }
 
 /* „Auf einen Blick“ on phones: the box's own indents leave too little room for its formulas */

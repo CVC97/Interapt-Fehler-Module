@@ -11,7 +11,7 @@ export const powersText1 = `
 `;
 
 export const powersText2 = `
-    <strong>Beispiel: Fallbeschleunigung aus einem Pendel.</strong> Gemessen sind die Länge
+    Gemessen sind die Länge
     $\\ell = (1{,}000 \\pm 0{,}005)\\,\\text{m}$ und die Schwingungsdauer $T = (2{,}01 \\pm 0{,}02)\\,\\text{s}$ (ausgedachte Werte).
     Daraus folgt
     $$g = \\frac{4\\pi^2\\,\\ell}{T^2} \\approx 9{,}77\\,\\frac{\\text{m}}{\\text{s}^2}.$$
@@ -42,6 +42,7 @@ export const powersText5 = `
 `;
 
 export const powersText6 = `
+    <strong>Auf einen Blick</strong>
     <ul>
         <li><strong>Fehler eines Mittelwerts:</strong> $\\sigma_{\\bar x} = s/\\sqrt{n}$</li>
         <li><strong>Das Gesetz:</strong> $\\sigma_f^2 = \\left(\\frac{\\partial f}{\\partial x}\\sigma_x\\right)^2 + \\left(\\frac{\\partial f}{\\partial y}\\sigma_y\\right)^2 + \\dots$</li>

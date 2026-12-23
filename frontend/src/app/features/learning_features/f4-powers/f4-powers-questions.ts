@@ -22,7 +22,7 @@ export const question1: SingleChoiceQuestion = {
 
 export const question2: NumericQuestion = {
     questionId: 'f4-powers-2-quadrat',
-    question: '<strong>Falle 1: das Quadrat.</strong><br>Eine Schwingungsdauer ist auf $1{,}5\\,\\%$ genau gemessen. Wie groß ist der relative Fehler von $T^2$?',
+    question: 'Eine Schwingungsdauer ist auf $1{,}5\\,\\%$ genau gemessen. Wie groß ist der relative Fehler von $T^2$?',
     unit: '%',
     unitText: '%',
     reference: 3,
@@ -40,7 +40,7 @@ export const question2: NumericQuestion = {
 
 export const question3: SingleChoiceQuestion = {
     questionId: 'f4-powers-3-doppelt',
-    question: '<strong>Falle 2: eine Größe steht zweimal da.</strong><br>Sie berechnen $f = \\dfrac{x}{x - y}$ mit $x = 10{,}0 \\pm 0{,}1$ und $y = 3{,}0 \\pm 0{,}1$. Wie bestimmen Sie $\\sigma_f$?',
+    question: 'Sie berechnen $f = \\dfrac{x}{x - y}$ mit $x = 10{,}0 \\pm 0{,}1$ und $y = 3{,}0 \\pm 0{,}1$. Wie bestimmen Sie $\\sigma_f$?',
     options: [
         { value: 'answer1', label: 'Mit dem vollen Gesetz: $f$ nach $x$ und nach $y$ ableiten, jede Ableitung mit ihrem Fehler multiplizieren, quadratisch addieren.' },
         { value: 'answer2', label: 'Zuerst den Fehler von $x - y$ ausrechnen, dann die relativen Fehler von Zähler und Nenner quadratisch addieren.' },
@@ -60,7 +60,7 @@ export const question3: SingleChoiceQuestion = {
 
 export const question4: SingleChoiceQuestion = {
     questionId: 'f4-powers-4-gemeinsam',
-    question: '<strong>Falle 3: ein gemeinsamer Fehler.</strong><br>Aus fünf Messungen berechnen Sie fünf Ergebnisse und mitteln sie. In jedes geht derselbe, nur einmal gemessene Durchmesser $d$ ein und trägt $2\\,\\%$ bei; alle übrigen Fehler sind unabhängig und machen je Ergebnis $1\\,\\%$ aus. Wie genau ist der Mittelwert?',
+    question: 'Aus fünf Messungen berechnen Sie fünf Ergebnisse und mitteln sie. In jedes geht derselbe, nur einmal gemessene Durchmesser $d$ ein und trägt $2\\,\\%$ bei; alle übrigen Fehler sind unabhängig und machen je Ergebnis $1\\,\\%$ aus. Wie genau ist der Mittelwert?',
     options: [
         { value: 'answer1', label: 'Auf etwa $2\\,\\%$: Der Beitrag von $d$ bleibt ganz erhalten.' },
         { value: 'answer2', label: 'Auf etwa $1\\,\\%$: Jedes Ergebnis hat $2{,}2\\,\\%$, geteilt durch $\\sqrt{5}$.' },
@@ -80,7 +80,7 @@ export const question4: SingleChoiceQuestion = {
 
 export const question5: SingleChoiceQuestion = {
     questionId: 'f4-powers-5-runden',
-    question: '<strong>Falle 4: das Runden.</strong><br>Der Taschenrechner zeigt $\\rho = 7{,}8437\\,\\text{g/cm}^3$ und $\\sigma_\\rho = 0{,}0612\\,\\text{g/cm}^3$. Wie geben Sie das Ergebnis an?',
+    question: 'Der Taschenrechner zeigt $\\rho = 7{,}8437\\,\\text{g/cm}^3$ und $\\sigma_\\rho = 0{,}0612\\,\\text{g/cm}^3$. Wie geben Sie das Ergebnis an?',
     options: [
         { value: 'answer1', label: '$\\rho = (7{,}84 \\pm 0{,}06)\\,\\text{g/cm}^3$' },
         { value: 'answer2', label: '$\\rho = (7{,}8437 \\pm 0{,}0612)\\,\\text{g/cm}^3$' },

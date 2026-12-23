@@ -24,6 +24,8 @@ From the plan (Carlo, 2026-12-23):
 | **Every page is open from the start** | Students come back for one formula. |
 | **No strands, tests, Abschluss or effort rating** | The unit is there to help, not for the study. |
 | **No link from Pohl; Präzession after the cohort's t2** | Pohl is built differently; Präzession's material shouldn't change within a cohort. |
+| **Page 4's four traps in fold-out boxes** (Carlo, 2026-12-23) | The page was almost twice as long as the others. A fifth page would cost compactness, sub-pages the rule of one route per page. The titles name the traps, so a closed box still says what is in it; a tick shows that its question is solved (CSS only, `learning-page.css`). The example stays open: the question, the simulation and the text after it use its numbers. |
+| **The subheadline as the headline of a part within page 4** | `.page-subheadline` names the sub-pages in the modules, so it already means „a new part“; an `h2` in the running text has no precedent there. |
 | **Notation of the script, chapter I** | Fehler, σ_x, Fehlerfortpflanzungsgesetz. |
 | **The script's equation numbers only in the glossary** (Carlo, 2026-12-23) | A new edition may renumber them. The pages show the formula or link to its glossary entry; the entry's last line names the number with its edition („Im Skript (2025/26): Gl. I.6“, `SCRIPT_EDITION` in `glossary-entry.ts`). For a new edition, check these six lines. The modules (Gas, Diffusion, Trägheitsmoment) name no numbers at all. `script-references.spec.ts` checks it. |
 

@@ -18,8 +18,9 @@ export const slopeText3 = `
 `;
 
 export const slopeText4 = `
-    <strong>Nur für kleine Fehler.</strong> Das Gesetz ersetzt die Kurve durch ihre Tangente (im Skript die Taylorreihe,
-    Gl. I.34). Stellen Sie in der Simulation $\\sigma_x$ groß ein: Der graue Bereich, den die Kurve selbst liefert, passt dann
+    <strong>Nur für kleine Fehler.</strong> Das Gesetz ersetzt die Kurve durch ihre Tangente, den Anfang der Taylorreihe:
+    $$f(x) \\approx f(\\bar x) + f'(\\bar x)\\,(x - \\bar x).$$
+    Stellen Sie in der Simulation $\\sigma_x$ groß ein: Der graue Bereich, den die Kurve selbst liefert, passt dann
     nicht mehr zum roten und liegt nicht mehr symmetrisch um $f(\\bar x)$. Ist $\\sigma_x$ so klein, dass sich die Steigung
     innerhalb von $\\bar x \\pm \\sigma_x$ kaum ändert, sind beide gleich.
 `;

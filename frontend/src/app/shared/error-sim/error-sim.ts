@@ -5,7 +5,7 @@ import {
     quadraticSum, slopeResult, standardDeviation,
 } from './error-model';
 import { COLOR, de, drawBars, drawCurve, drawHistogram, drawPairsView, setupCanvas } from './error-draw';
-import { BUDGET_EXPONENTS, DRAWS, SIM_PRESETS, SimConfig, SimId, SimSlider, SimSliderKey, SimValues, SimView } from './sim-presets';
+import { BUDGET_EXPONENTS, DRAWS, SIM_PRESETS, X_MEAN, SimConfig, SimId, SimSlider, SimSliderKey, SimValues, SimView } from './sim-presets';
 
 
 
@@ -78,7 +78,7 @@ export class ErrorSim implements OnInit, AfterViewInit {
             case 'sim-slope': {
                 const r = slopeResult(v.fn, v.x, v.sigmaX);
                 return [
-                    { label: 'Steigung <i>f</i>′(x̄)', value: de(r.slope, 2) },
+                    { label: `Steigung <i>f</i>′(${X_MEAN})`, value: de(r.slope, 2) },
                     { label: 'über die Tangente: σ<sub><i>f</i></sub>', value: `±${de(r.sigma, 2)}`, result: true },
                     { label: 'über die Kurve', value: `+${de(r.up, 2)} / −${de(r.down, 2)}` },
                 ];

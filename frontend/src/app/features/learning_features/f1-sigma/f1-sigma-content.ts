@@ -8,11 +8,11 @@ export const sigmaText2 = `
     Oft ist der eingesetzte Wert ein Mittelwert $\\bar x$ aus $n$ Messungen. Dann gibt es zwei Größen, die leicht
     verwechselt werden:
     <ul>
-        <li>Die <a data-glossary="standard-deviation" class="glossary-link">Standardabweichung</a> $s$ (Gl. I.5) sagt, wie
+        <li>Die <a data-glossary="standard-deviation" class="glossary-link">Standardabweichung</a> $s$ sagt, wie
             weit eine <strong>einzelne Messung</strong> typischerweise vom Mittelwert abweicht. Sie beschreibt das
             Messverfahren und wird durch mehr Messungen nicht kleiner.</li>
         <li>Der <a data-glossary="mean-error" class="glossary-link">Fehler des Mittelwerts</a> $\\sigma_{\\bar x} = s/\\sqrt{n}$
-            (Gl. I.6) sagt, wie weit der <strong>Mittelwert</strong> typischerweise vom wahren Wert abweicht. Er wird mit
+            sagt, wie weit der <strong>Mittelwert</strong> typischerweise vom wahren Wert abweicht. Er wird mit
             der Zahl der Messungen kleiner.</li>
     </ul>
     In die Formel setzen Sie den Mittelwert ein. Zu ihm gehört $s/\\sqrt{n}$, nicht $s$.
@@ -27,13 +27,15 @@ export const sigmaText4 = `
     <strong>Woher der Fehler kommt</strong>, hängt davon ab, wie Sie zu dem Wert gekommen sind:
     <ul>
         <li><strong>Mehrfach gemessen:</strong> $s/\\sqrt{n}$, wie oben.</li>
-        <li><strong>Einmal abgelesen:</strong> der Fehler des Messgeräts. Für Längen und Zeiger gibt das Skript Gl. I.4 an,
-            für die Stoppuhr den kleinsten Skalenwert plus $0{,}005$ mal den Messwert.</li>
-        <li><strong>Aus einer Regression:</strong> Steigung $m$ und Achsenabschnitt $b$ haben eigene Fehler $\\sigma_m$ und
-            $\\sigma_b$ (Gl. I.13 und I.14, oder Abschnitt I.7.2, wenn die Messpunkte Fehler haben).</li>
+        <li><strong>Einmal abgelesen:</strong> der <a data-glossary="device-error" class="glossary-link">Fehler des Messgeräts</a>.
+            Bei einer Längenskala mit $N$ Skalenteilen ist er etwa $\\sigma_x = x/N$, bei der Stoppuhr der kleinste Skalenwert
+            plus $0{,}005$ mal den Messwert.</li>
+        <li><strong>Aus einer Regression:</strong> Steigung $m$ und Achsenabschnitt $b$ haben
+            <a data-glossary="regression-error" class="glossary-link">eigene Fehler</a> $\\sigma_m$ und $\\sigma_b$. Sie
+            folgen aus der Regression selbst.</li>
     </ul>
     Kennen Sie den <a data-glossary="systematic-error" class="glossary-link">statistischen und den systematischen
-    Fehler</a>, addieren Sie beide quadratisch (Gl. I.8):
+    Fehler</a>, addieren Sie beide quadratisch:
     $$\\sigma_x = \\sqrt{\\left(\\sigma_x^{\\text{syst.}}\\right)^2 + \\left(\\sigma_x^{\\text{stat.}}\\right)^2}.$$
 `;
 

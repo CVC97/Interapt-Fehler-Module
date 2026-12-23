@@ -33,13 +33,13 @@
     margin-top: 3rem;
 }
 
-/* „Auf einen Blick“ (page 4): what students come back for */
-.overview {
-    margin: 1rem 0 2rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--surface-info);
-    border: 1px solid var(--border-soft);
-    border-radius: min(10px, var(--radius-max));
-    line-height: 2.1;
-    text-align: left;
+/* „Auf einen Blick“ on phones: the box's own indents leave too little room for its formulas */
+@media (max-width: 600px) {
+    .glossary-write {
+        padding: 1.25rem 1rem;
+    }
+
+    .glossary-write ::ng-deep :is(ul, ol) {
+        margin-left: 0;
+    }
 }

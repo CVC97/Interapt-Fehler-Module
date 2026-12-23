@@ -1,12 +1,13 @@
 export const powersText1 = `
-    Viele Formeln im Praktikum sind Produkte aus Potenzen, etwa mit $T^2$ oder $d^4$. Dafür gibt es eine einfache Regel,
-    die im Skript nicht steht. Für $f = C\\,x^a\\,y^b$ mit einer exakten Konstanten $C$ ist
+    Viele Formeln im Praktikum sind Produkte aus Potenzen, etwa mit $T^2$ oder $d^4$. Dafür gibt es eine einfache Regel.
+    Für $f = C\\,x^a\\,y^b$ mit einer exakten Konstanten $C$ ist
     $$\\frac{\\partial f}{\\partial x} = C\\,a\\,x^{a-1}\\,y^b = a\\,\\frac{f}{x}$$
     und genauso $\\frac{\\partial f}{\\partial y} = b\\,\\frac{f}{y}$.
     Setzen Sie beides in das Fehlerfortpflanzungsgesetz ein und teilen Sie durch $f$:
     $$\\left(\\frac{\\sigma_f}{f}\\right)^2 = \\left(a\\,\\frac{\\sigma_x}{x}\\right)^2 + \\left(b\\,\\frac{\\sigma_y}{y}\\right)^2$$
     <strong>Der Exponent multipliziert den <a data-glossary="relative-error" class="glossary-link">relativen Fehler</a>.</strong>
-    Sein Vorzeichen spielt keine Rolle, und exakte Konstanten wie $4\\pi^2$ fallen heraus. Mit $a = b = 1$ ist das Gl. I.29.
+    Sein Vorzeichen spielt keine Rolle, und exakte Konstanten wie $4\\pi^2$ fallen heraus. Mit $a = b = 1$ ist das die Regel
+    für das Produkt von der vorigen Seite.
 `;
 
 export const powersText2 = `

@@ -40,6 +40,9 @@ export interface SimConfig {
 export const DRAWS = 10000;
 export const BUDGET_EXPONENTS = GRAVITY_EXPONENTS;
 
+/** x with a bar, as HTML: drawn by CSS (error-sim.css), because many fonts misplace the combining character U+0304 */
+export const X_MEAN = '<i class="esim-mean">x</i>';
+
 const BASE: SimValues = { x: 1, sigmaX: 0.1, sigmaY: 0.1, fn: 'square', seed: 1 };
 
 export const SIM_PRESETS: Record<SimId, SimConfig> = {
@@ -50,7 +53,7 @@ export const SIM_PRESETS: Record<SimId, SimConfig> = {
         views: ['curve'],
         values: { ...BASE, x: 1, sigmaX: 0.3 },
         sliders: [
-            { key: 'x', label: 'x̄', aria: 'Messwert x', min: 1, max: 3.5, step: 0.1, digits: 1, unit: '', quantity: 'x' },
+            { key: 'x', label: X_MEAN, aria: 'Messwert x', min: 1, max: 3.5, step: 0.1, digits: 1, unit: '', quantity: 'x' },
             { key: 'sigmaX', label: 'σ<sub><i>x</i></sub>', aria: 'Fehler von x', min: 0.05, max: 0.5, step: 0.05, digits: 2, unit: '', quantity: 'x' },
         ],
         functions: true,

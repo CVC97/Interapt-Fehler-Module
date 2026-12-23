@@ -7,7 +7,7 @@ Built with Claude for Carlo (physics education group, Göttingen), 2026-12-23, f
 
 ## 1 Status (2026-12-23)
 
-Phases 1–3 of the plan are built: 4 pages, 12 retryable questions (10 choice, 2 number), 3 simulations, 6 glossary terms, one figure. The blocks, offers and glossary entries in Gas, Diffusion and Trägheitsmoment (phase 6) are written too. Tested locally: unit tests; headless Chrome in all five designs, CVC dark and at 375 px; the way from each module to the unit as a guest and logged in, with the tracking in a local MySQL.
+Phases 1–3 of the plan are built: 4 pages, 12 retryable questions (10 choice, 2 number), 3 simulations, 9 glossary terms, one figure. The blocks, offers and glossary entries in Gas, Diffusion and Trägheitsmoment (phase 6) are written too. Tested locally: unit tests; headless Chrome in all five designs, CVC dark and at 375 px; the way from each module to the unit as a guest and logged in, with the tracking in a local MySQL.
 
 **Not done:** Carlo's review of screenshots, texts and questions; the comparison with the GdE course (section 6); the remote repository and the deploy; the landing pages (at release); Präzession (after the running cohort's t2 survey).
 
@@ -24,7 +24,8 @@ From the plan (Carlo, 2026-12-23):
 | **Every page is open from the start** | Students come back for one formula. |
 | **No strands, tests, Abschluss or effort rating** | The unit is there to help, not for the study. |
 | **No link from Pohl; Präzession after the cohort's t2** | Pohl is built differently; Präzession's material shouldn't change within a cohort. |
-| **Notation of the script, chapter I** | Fehler, σ_x, Fehlerfortpflanzungsgesetz, the script's equation numbers. |
+| **Notation of the script, chapter I** | Fehler, σ_x, Fehlerfortpflanzungsgesetz. |
+| **The script's equation numbers only in the glossary** (Carlo, 2026-12-23) | A new edition may renumber them. The pages show the formula or link to its glossary entry; the entry's last line names the number with its edition („Im Skript (2025/26): Gl. I.6“, `SCRIPT_EDITION` in `glossary-entry.ts`). For a new edition, check these six lines. The modules (Gas, Diffusion, Trägheitsmoment) name no numbers at all. `script-references.spec.ts` checks it. |
 
 Made while building, for Carlo to confirm:
 
@@ -34,7 +35,7 @@ Made while building, for Carlo to confirm:
 | **No resuming at the last page** | The modules send a returning student to their last page. Here the start page is where one chooses the page one needs. Answers and marks are still restored. |
 | **One route per page, no `?page=`** | Four routes are simpler than one with sub-pages, and `page_visits` reads directly. |
 | **The number questions carry their reference** (`NumericQuestion.reference`) | In the modules the page supplies it at run time; here it is a fixed number. |
-| **Glossary entries share one component file** | Six short texts of the same shape; the modules' four files per term would be 24 files. |
+| **Glossary entries share one component file** | Nine short texts of the same shape; the modules' four files per term would be 36 files. |
 | **Marks have no „Im Text ansehen“** | It served the Abschluss's „Offene Stellen“, which this unit doesn't have; so no report registry either. |
 
 
@@ -58,6 +59,7 @@ Left out on purpose: the t-factor (the script's 1σ rule is enough), correlated 
 - `sim-presets.ts`: one entry per simulation, at most three controls, no helper switches.
 - `error-draw.ts`: one function per view. **Colour means quantity**: x uni-blau-2, y uni-blau-3, the result jura-rot, on every page, slider and figure; each coloured bar has a label too.
 - `error-sim.ts`: the component. Nothing runs on its own, so there is no clock and no Pause: each picture follows from the sliders.
+- **The bar of x̄ is drawn** (CSS in the panel, a line in the canvas), not typed: many fonts misplace the combining character U+0304.
 - `sim-slope` shows two intervals on the f axis: over the tangent (red, what the law gives) and over the curve (grey). For x² their widths are equal by coincidence; what differs is the symmetry about f(x̄), so the panel gives the curve's two sides separately.
 - `sim-scatter` draws with a seeded generator, so tests and screenshots repeat; the same draws are rescaled while a slider moves, so the cloud doesn't flicker.
 

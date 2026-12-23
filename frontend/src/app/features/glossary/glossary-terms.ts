@@ -1,7 +1,8 @@
 import { Type } from '@angular/core';
 
 import {
-    Independence, MeanError, PartialDerivative, RelativeError, StandardDeviation, SystematicError,
+    DeviceError, ErrorPropagation, Independence, MeanError, PartialDerivative, RegressionError, RelativeError, StandardDeviation,
+    SystematicError,
 } from '../glossary_features/glossary-entry';
 
 
@@ -20,10 +21,28 @@ export interface GlossaryTerm {
 // in the list's order (alphabetical by title)
 export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     {
+        slug: 'regression-error',
+        title: 'Fehler aus der Regression',
+        definition: 'Wie genau Steigung und Achsenabschnitt einer Ausgleichsgeraden bestimmt sind. Setzen Sie die Steigung in eine Formel ein, gehört ihr Fehler dazu.',
+        component: RegressionError,
+    },
+    {
         slug: 'mean-error',
         title: 'Fehler des Mittelwerts',
         definition: 'Wie weit der Mittelwert typischerweise vom wahren Wert abweicht: s/√n. Er gehört zu einem Mittelwert, den Sie in eine Formel einsetzen.',
         component: MeanError,
+    },
+    {
+        slug: 'device-error',
+        title: 'Fehler eines Messgeräts',
+        definition: 'Wie weit die Anzeige eines Geräts vom wahren Wert abweichen darf. Er gehört zu einem Wert, den Sie nur einmal ablesen.',
+        component: DeviceError,
+    },
+    {
+        slug: 'error-propagation',
+        title: 'Fehlerfortpflanzungsgesetz',
+        definition: 'Der Fehler eines berechneten Ergebnisses: Steigung mal Fehler, für jede Messgröße, quadratisch addiert.',
+        component: ErrorPropagation,
     },
     {
         slug: 'partial-derivative',

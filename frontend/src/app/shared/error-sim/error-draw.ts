@@ -33,7 +33,10 @@ export function setupCanvas(canvas: HTMLCanvasElement, w: number, h: number): Ca
     return ctx;
 }
 
-/** text with subscripts: 'σ_x' or 'σ_{ℓ}/ℓ'; returns nothing, measures itself for the alignment */
+const BAR = '\u0304';       // combining macron
+
+/** text with subscripts: 'σ_x' or 'σ_{ℓ}/ℓ'; measures itself for the alignment. The bar of 'x̄' is drawn as a line,
+    because many fonts misplace the combining character. */
 function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number,
     { align = 'left', color = NAVY, size = 14, bold = false }: { align?: 'left' | 'center' | 'right'; color?: string; size?: number; bold?: boolean } = {}) {
     const parts = text.split(/_(?:\{([^}]+)\}|(.))/);      // plain, sub in braces, single sub, plain, …
@@ -42,13 +45,19 @@ function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number
     const font = (sub: boolean) => `${bold ? 600 : 400} ${sub ? Math.round(size * 0.75) : size}px ${FAMILY}`;
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
-    const widths = pieces.map(p => { ctx.font = font(p.sub); return ctx.measureText(p.s)?.width ?? 0; });
+    const width = (s: string) => ctx.measureText(s.replaceAll(BAR, ''))?.width ?? 0;
+    const widths = pieces.map(p => { ctx.font = font(p.sub); return width(p.s); });
     const total = widths.reduce((a, b) => a + b, 0);
     let at = align === 'left' ? x : align === 'center' ? x - total / 2 : x - total;
     ctx.fillStyle = color;
     pieces.forEach((p, i) => {
         ctx.font = font(p.sub);
-        ctx.fillText(p.s, at, y + size * 0.35 + (p.sub ? size * 0.25 : 0));
+        const baseline = y + size * 0.35 + (p.sub ? size * 0.25 : 0);
+        ctx.fillText(p.s.replaceAll(BAR, ''), at, baseline);
+        for (let k = p.s.indexOf(BAR); k > 0; k = p.s.indexOf(BAR, k + 1)) {
+            const from = at + width(p.s.slice(0, k - 1)), to = at + width(p.s.slice(0, k));
+            ctx.fillRect(from, baseline - size * 0.7, to - from, size * 0.08);
+        }
         at += widths[i];
     });
 }

@@ -89,11 +89,11 @@ export const question5: SingleChoiceQuestion = {
     ],
     correctAnswer: 'answer1',
     containerId: 'question5-container',
-    successMessage: 'Der Fehler sagt, welche Ziffern noch etwas bedeuten. Runden Sie ihn und geben Sie das Ergebnis bis zu derselben Stelle an (Skript, Abschnitt I.3). Gerundet wird erst am Ende, nicht in den Zwischenschritten.',
+    successMessage: 'Der Fehler sagt, welche Ziffern noch etwas bedeuten. Runden Sie ihn und geben Sie das Ergebnis bis zu derselben Stelle an. Gerundet wird erst am Ende, nicht in den Zwischenschritten.',
     incorrectMessage: 'Ergebnis und Fehler werden an derselben Stelle gerundet.',
     answerFeedback: {
         answer2: 'Der Wert ist schon in der zweiten Nachkommastelle unsicher. Was sagen die Stellen dahinter noch aus?',
-        answer3: 'Der Fehler hat zwei Nachkommastellen, das Ergebnis eine. An welcher Stelle wird nach dem Skript gerundet?',
+        answer3: 'Der Fehler hat zwei Nachkommastellen, das Ergebnis eine. Bis zu welcher Stelle gehört das Ergebnis dann?',
         answer4: 'Vergleichen Sie die letzte Stelle des Ergebnisses mit der letzten Stelle des Fehlers.',
     },
 };

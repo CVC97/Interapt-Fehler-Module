@@ -24,14 +24,14 @@ export const severalText3 = `
 `;
 
 export const severalText4 = `
-    <strong>Das Fehlerfortpflanzungsgesetz</strong> (Gl. I.27) fasst das zusammen:
+    <strong>Das <a data-glossary="error-propagation" class="glossary-link">Fehlerfortpflanzungsgesetz</a></strong> fasst das zusammen:
     $$\\sigma_f = \\sqrt{\\left(\\frac{\\partial f}{\\partial x}\\,\\sigma_x\\right)^2 + \\left(\\frac{\\partial f}{\\partial y}\\,\\sigma_y\\right)^2}$$
     Gliedweise gelesen: <strong>Steigung mal Fehler, für jede Größe, quadratisch addiert.</strong> Jede weitere Messgröße
     bringt einen weiteren Term mit. Zwei Fälle kommen so oft vor, dass man sie sich merkt:
     <ul>
-        <li><strong>Summe und Differenz</strong> (Gl. I.28): Die Fehler selbst werden quadratisch addiert:
+        <li><strong>Summe und Differenz:</strong> Die Fehler selbst werden quadratisch addiert:
             $$\\sigma_f^2 = \\sigma_x^2 + \\sigma_y^2$$</li>
-        <li><strong>Produkt und Quotient</strong> (Gl. I.29): Die
+        <li><strong>Produkt und Quotient:</strong> Die
             <a data-glossary="relative-error" class="glossary-link">relativen Fehler</a> werden quadratisch addiert:
             $$\\left(\\frac{\\sigma_f}{f}\\right)^2 = \\left(\\frac{\\sigma_x}{x}\\right)^2 + \\left(\\frac{\\sigma_y}{y}\\right)^2$$</li>
     </ul>

@@ -68,7 +68,7 @@
     line-height: 1;
 }
 
-/* ── Design M (styles_design_m.css): the accent is the design's navy, not CVC's light blue ── */
+/* ── Design Uni (styles_design_m.css): the accent is the design's navy, not CVC's light blue ── */
 :host-context([data-design="m"]) .home-paths {
     --path-accent: var(--m-blau);
 }
